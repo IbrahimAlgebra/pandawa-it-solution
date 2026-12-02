@@ -21,11 +21,11 @@ export default function Home() {
       <Navbar />
       <main id="konten-utama" className="flex-1">
         <HeroSection />
-        <ServicesSection />
         <WhyChooseUsSection />
+        <ServicesSection />
         <PortfolioSection />
         <ProcessSection />
-        <FAQSection />
+        {/* <FAQSection /> */}
         <ContactSection />
       </main>
       <Footer />

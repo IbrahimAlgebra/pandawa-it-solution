@@ -32,9 +32,9 @@ export function FeatureCard({ feature, index, size }: FeatureCardProps) {
     <Card
       variant="default"
       className={cn(
-        "group relative isolate h-full min-h-[15rem] justify-end gap-0 overflow-hidden rounded-[1.5rem] border-0 p-0 shadow-soft transition-shadow duration-200 hover:shadow-lift",
+        "group relative isolate h-full min-h-60 justify-end gap-0 overflow-hidden rounded-[1.5rem] border-0 p-0 shadow-soft transition-shadow duration-200 hover:shadow-lift",
         !feature.imageSrc && fallbackFill[index % fallbackFill.length],
-        isLarge && "min-h-[20rem] lg:min-h-0",
+        isLarge && "min-h-80 lg:min-h-0",
       )}
     >
       {feature.imageSrc ? (

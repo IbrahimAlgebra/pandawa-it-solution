@@ -10,7 +10,10 @@ import type { ServiceOption } from "@/types";
  *   NEXT_PUBLIC_OFFICE_ADDRESS
  */
 export const contactConfig = {
-  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
+  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(
+    /\D/g,
+    "",
+  ),
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   address: process.env.NEXT_PUBLIC_OFFICE_ADDRESS ?? "",
   /**
@@ -79,10 +82,10 @@ export const footerContent = {
 
 export const heroContent = {
   eyebrow: "YOUR TRUSTED IT PARTNER FOR BUSINESS GROWTH",
-  headline: "Solusi IT Lengkap untuk Bisnis & Institusi Anda",
+  headline: "Akselerasi Bisnis & Institusi Anda Lewat Solusi Teknologi Terpadu",
   description:
-    "Transformasikan bisnis Anda dengan teknologi yang tepat. Mulai dari pengembangan sistem, keamanan digital, hingga otomatisasi berbasis AI dan IoT — kami hadir sebagai mitra teknologi untuk mendukung kebutuhan IT Anda secara menyeluruh.",
-  primaryCta: { label: "Konsultasikan Kebutuhan Anda", href: "#kontak" },
+    "Transformasikan bisnis Anda dengan teknologi yang tepat. Mulai dari pengembangan sistem, keamanan digital, hingga otomatisasi berbasis AI dan IoT.",
+  primaryCta: { label: "Konsultasi Sekarang", href: "#kontak" },
   secondaryCta: { label: "Lihat Layanan Kami", href: "#layanan" },
   trustStatement: "Satu mitra untuk berbagai kebutuhan teknologi bisnis Anda.",
 };
