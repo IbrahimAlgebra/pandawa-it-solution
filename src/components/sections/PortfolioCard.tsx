@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Card, Chip } from "@heroui/react";
+import { Card } from "@heroui/react";
 import { ArrowUpRight, ImageIcon } from "lucide-react";
 import type { PortfolioItem } from "@/types";
 
@@ -24,17 +24,13 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
             <ImageIcon className="size-10" strokeWidth={1.5} />
           </div>
         )}
-        {item.isPlaceholder ? (
-          <Chip size="sm" color="warning" variant="primary" className="absolute top-3 left-3">
-            Contoh konten
-          </Chip>
-        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <Chip size="sm" variant="soft" color="default" className="w-fit bg-mist text-ink">
+        <p className="text-xs font-semibold tracking-wide text-ink-muted">
           {item.category}
-        </Chip>
+          {item.isPlaceholder ? " · Contoh konten" : ""}
+        </p>
         <Card.Header className="gap-2">
           <Card.Title
             className="font-heading text-lg font-bold text-ink"
@@ -46,15 +42,10 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
           </Card.Description>
         </Card.Header>
 
-        <ul className="flex flex-wrap gap-1.5" aria-label="Teknologi yang digunakan">
-          {item.stack.map((tech) => (
-            <li key={tech}>
-              <Chip size="sm" variant="tertiary">
-                {tech}
-              </Chip>
-            </li>
-          ))}
-        </ul>
+        <p className="text-sm text-ink-muted">
+          <span className="sr-only">Teknologi yang digunakan: </span>
+          {item.stack.join(" · ")}
+        </p>
 
         {item.url ? (
           <a

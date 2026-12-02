@@ -1,4 +1,3 @@
-import { Chip } from "@heroui/react";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
@@ -31,14 +30,14 @@ export function SectionHeading({
         )}
       >
         {label ? (
-          <Chip
-            variant="soft"
-            color="default"
-            className="gap-1.5 bg-mist font-heading text-xs font-bold tracking-[0.14em] text-ink"
+          <p
+            className={cn(
+              "font-heading text-xs font-bold tracking-[0.14em]",
+              invert ? "text-white/80" : "text-ink-muted",
+            )}
           >
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-warm" />
             {label}
-          </Chip>
+          </p>
         ) : null}
         <Heading
           id={id}
@@ -49,7 +48,6 @@ export function SectionHeading({
         >
           {title}
         </Heading>
-        <span aria-hidden="true" className="h-1 w-12 rounded-full bg-warm" />
         {description ? (
           <p
             className={cn(
