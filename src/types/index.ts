@@ -31,6 +31,10 @@ export type Feature = {
   title: string;
   description: string;
   icon: FeatureIconKey;
+  /** Background photo for the bento cell. Falls back to a brand gradient when empty. */
+  imageSrc?: string;
+  /** Alt text for the photo. Leave empty when the photo is purely decorative. */
+  imageAlt?: string;
 };
 
 export type PortfolioItem = {
