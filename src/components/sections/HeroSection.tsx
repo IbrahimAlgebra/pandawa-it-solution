@@ -16,13 +16,13 @@ export function HeroSection() {
 
       <div className="container-page relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-24">
         <div className="flex flex-col items-start gap-6">
-          <Chip
+          {/* <Chip
             variant="soft"
             color="accent"
             className="animate-enter font-heading text-[0.6875rem] font-bold tracking-[0.12em] sm:text-xs"
           >
             {heroContent.eyebrow}
-          </Chip>
+          </Chip> */}
 
           <h1
             id="hero-title"
@@ -43,7 +43,10 @@ export function HeroSection() {
             style={{ "--enter-delay": "240ms" } as CSSProperties}
             className="animate-enter flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
           >
-            <LinkButton href={heroContent.primaryCta.href} className="w-full sm:w-auto">
+            <LinkButton
+              href={heroContent.primaryCta.href}
+              className="w-full sm:w-auto"
+            >
               {heroContent.primaryCta.label}
               <ArrowRight aria-hidden="true" className="size-4" />
             </LinkButton>
