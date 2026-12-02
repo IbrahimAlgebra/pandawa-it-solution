@@ -54,7 +54,7 @@ export function FeatureCard({ feature, index, size }: FeatureCardProps) {
         <>
           <div
             aria-hidden="true"
-            className="bg-dots absolute inset-0 -z-20 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
+            className="bg-dots absolute inset-0 -z-20 opacity-40 mask-[linear-gradient(to_bottom,black,transparent_70%)]"
           />
           <FeatureIcon
             name={feature.icon}
@@ -69,7 +69,7 @@ export function FeatureCard({ feature, index, size }: FeatureCardProps) {
       {/* Readability overlay: strongest behind the text, clear at the top. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/95 via-navy/70 via-60% to-navy/10"
+        className="absolute inset-0 -z-10 bg-linear-to-t from-navy/95 via-navy/70 via-60% to-navy/10"
       />
 
       <div className={cn("flex flex-col gap-3 p-6", isLarge && "sm:p-8")}>
