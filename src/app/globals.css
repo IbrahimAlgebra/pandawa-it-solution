@@ -17,12 +17,6 @@
   --color-line: #e5edf5;
   --color-tint: #eaf3fb;
 
-  /* Warm accent: fills, dots, bars and icon tiles only (not small text). */
-  --color-warm: #ea580c;
-  --color-warm-tint: #ffedd5;
-  /* Neutral chip/tile background from the same gray scale as ink and ink-muted. */
-  --color-mist: #f2f4f7;
-
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui,
     sans-serif;
@@ -199,4 +193,68 @@ body {
 .animate-enter-right {
   animation: enter-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Soft mesh gradients in the style of HeroUI's avatar backgrounds.
+   Pastel on purpose: dark ink text stays above 4.5:1 on every stop. */
+.hue-blue {
+  background-color: #bfdbfe;
+  background-image:
+    radial-gradient(circle at 18% 22%, #60a5fa 0, transparent 55%),
+    radial-gradient(circle at 85% 78%, #a5b4fc 0, transparent 60%);
+}
+.hue-purple {
+  background-color: #e9d5ff;
+  background-image:
+    radial-gradient(circle at 18% 22%, #c084fc 0, transparent 55%),
+    radial-gradient(circle at 85% 78%, #f0abfc 0, transparent 60%);
+}
+.hue-red {
+  background-color: #fecaca;
+  background-image:
+    radial-gradient(circle at 18% 22%, #f87171 0, transparent 55%),
+    radial-gradient(circle at 85% 78%, #fda4af 0, transparent 60%);
+}
+.hue-green {
+  background-color: #bbf7d0;
+  background-image:
+    radial-gradient(circle at 18% 22%, #4ade80 0, transparent 55%),
+    radial-gradient(circle at 85% 78%, #5eead4 0, transparent 60%);
+}
+.hue-amber {
+  background-color: #fde68a;
+  background-image:
+    radial-gradient(circle at 18% 22%, #fbbf24 0, transparent 55%),
+    radial-gradient(circle at 85% 78%, #fdba74 0, transparent 60%);
+}
+.hue-cyan {
+  background-color: #a5f3fc;
+  background-image:
+    radial-gradient(circle at 18% 22%, #22d3ee 0, transparent 55%),
+    radial-gradient(circle at 85% 78%, #93c5fd 0, transparent 60%);
+}
+
+/* Endless services carousel: two identical halves, translate by -50%. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 70s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-dup {
+    display: none;
+  }
 }

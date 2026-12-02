@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import { Chip } from "@heroui/react";
 import { HeroVisual } from "@/components/sections/HeroVisual";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { heroContent } from "@/data/contact";
@@ -62,7 +61,7 @@ export function HeroSection() {
 
           {/* <p
             style={{ "--enter-delay": "320ms" } as CSSProperties}
-            className="animate-enter border-l-2 border-warm pl-3 text-sm font-medium text-ink/80"
+            className="animate-enter border-l-2 border-cyan pl-3 text-sm font-medium text-ink/80"
           >
             {heroContent.trustStatement}
           </p> */}

@@ -12,14 +12,9 @@ import type { Service } from "@/types";
  * full list of sub-services live in a HeroUI Modal opened by "Pelajari lebih
  * lanjut", which keeps the grid light while still exposing every detail.
  */
-export function ServiceCard({
-  service,
-  tone = "brand",
-}: {
-  service: Service;
-  tone?: "brand" | "warm";
-}) {
-  const isWarm = tone === "warm";
+export type ServiceHue = "blue" | "purple" | "red" | "green" | "amber" | "cyan";
+
+export function ServiceCard({ service, hue }: { service: Service; hue: ServiceHue }) {
   const state = useOverlayState();
   const formState = useOverlayState();
 
@@ -27,36 +22,31 @@ export function ServiceCard({
     <Card
       variant="default"
       className={cn(
-        "group h-full gap-4 rounded-[1.25rem] border border-line bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:shadow-lift",
-        isWarm ? "hover:border-warm/30" : "hover:border-brand/30",
+        "group h-full min-h-[22rem] justify-between gap-6 rounded-none border-0 p-0 shadow-none transition-[filter] duration-200 hover:brightness-[0.97]",
+        `hue-${hue}`,
       )}
     >
-      <span
-        className={cn(
-          "grid size-12 place-items-center rounded-xl transition-colors duration-200 group-hover:text-white",
-          isWarm
-            ? "bg-warm-tint text-warm group-hover:bg-warm"
-            : "bg-tint text-brand group-hover:bg-brand",
-        )}
-      >
-        <ServiceIcon name={service.icon} className="size-6" />
-      </span>
+      <div className="flex flex-col gap-5 p-7">
+        <span className="grid size-12 place-items-center rounded-2xl bg-white/70 text-ink shadow-soft backdrop-blur-sm">
+          <ServiceIcon name={service.icon} className="size-6" />
+        </span>
 
       <Card.Header className="gap-2">
         <Card.Title className="font-heading text-xl font-bold text-ink">
           {service.title}
         </Card.Title>
-        <Card.Description className="text-[0.9375rem] leading-relaxed text-ink-muted">
+        <Card.Description className="text-[0.9375rem] leading-relaxed text-ink/80">
           {service.headline}
         </Card.Description>
       </Card.Header>
+      </div>
 
-      <Card.Footer className="mt-auto">
+      <Card.Footer className="px-7 pb-7">
         <Button
           variant="ghost"
           onPress={state.open}
           aria-label={`Pelajari lebih lanjut tentang ${service.title}`}
-          className="-ml-3 rounded-lg font-semibold text-brand"
+          className="-ml-3 rounded-lg font-semibold text-ink"
         >
           Pelajari lebih lanjut
           <ArrowRight
@@ -71,7 +61,7 @@ export function ServiceCard({
           <Modal.Dialog className="sm:max-w-[520px]">
             <Modal.CloseTrigger />
             <Modal.Header>
-              <Modal.Icon className={isWarm ? "bg-warm-tint text-warm" : "bg-tint text-brand"}>
+              <Modal.Icon className="bg-tint text-brand">
                 <ServiceIcon name={service.icon} className="size-5" />
               </Modal.Icon>
               <Modal.Heading className="font-heading text-ink">
@@ -114,7 +104,7 @@ export function ServiceCard({
                 <Modal.Dialog className="sm:max-w-[520px]">
                   <Modal.CloseTrigger />
                   <Modal.Header>
-                    <Modal.Icon className={isWarm ? "bg-warm-tint text-warm" : "bg-tint text-brand"}>
+                    <Modal.Icon className="bg-tint text-brand">
                       <ServiceIcon name={service.icon} className="size-5" />
                     </Modal.Icon>
                     <Modal.Heading className="font-heading text-ink">
