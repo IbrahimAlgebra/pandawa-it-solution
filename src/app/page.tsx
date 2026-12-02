@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <a
         href="#konten-utama"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-navy focus:shadow-lift"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-ink focus:shadow-lift"
       >
         Lewati ke konten utama
       </a>
@@ -27,7 +27,7 @@ export default function Home() {
         <ProcessSection />
         <FAQSection />
         <ContactSection />
-    </main>
+      </main>
       <Footer />
       <WhatsAppFloatingButton />
     </>

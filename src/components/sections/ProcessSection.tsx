@@ -16,7 +16,7 @@ export function ProcessSection() {
           {/* Timeline spine: left rail on mobile, centre line from md up */}
           <span
             aria-hidden="true"
-            className="absolute top-6 bottom-6 left-6 w-px -translate-x-1/2 bg-gradient-to-b from-brand/60 via-cyan/40 to-brand/10 md:left-1/2"
+            className="absolute top-6 bottom-6 left-6 w-px -translate-x-1/2 bg-gradient-to-b from-warm/50 via-brand/30 to-brand/10 md:left-1/2"
           />
           {processSteps.map((step, index) => (
             <ProcessStep key={step.number} step={step} index={index} />

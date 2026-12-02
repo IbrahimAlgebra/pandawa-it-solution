@@ -19,7 +19,7 @@ export function ProcessStep({ step, index }: ProcessStepProps) {
       <Reveal className="md:col-start-2 md:row-start-1" delay={0}>
         <span
           aria-hidden="true"
-          className="gradient-brand relative z-10 grid size-12 place-items-center rounded-2xl font-heading text-base font-extrabold text-white shadow-soft ring-4 ring-canvas"
+          className="relative z-10 grid size-12 place-items-center rounded-2xl bg-warm font-heading text-[1.1875rem] font-extrabold text-white shadow-soft ring-4 ring-canvas"
         >
           {step.number}
         </span>
@@ -35,7 +35,7 @@ export function ProcessStep({ step, index }: ProcessStepProps) {
         }
       >
         <div className="flex flex-col gap-2 rounded-[1.25rem] border border-line bg-white p-5 shadow-soft sm:p-6">
-          <h3 className="font-heading text-lg leading-snug font-bold text-navy">
+          <h3 className="font-heading text-lg leading-snug font-bold text-ink">
             <span className="sr-only">Langkah {step.number}: </span>
             {step.title}
           </h3>

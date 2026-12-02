@@ -43,7 +43,7 @@ export function HeroVisual() {
               </div>
 
               <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                {["bg-brand", "bg-cyan", "bg-navy"].map((tone) => (
+                {["bg-brand", "bg-warm", "bg-navy"].map((tone) => (
                   <div key={tone} className="rounded-lg border border-line p-2 sm:p-2.5">
                     <span className={`block size-2.5 rounded-full ${tone}`} />
                     <span className="mt-2 block h-2 w-3/4 rounded-full bg-line" />
@@ -102,19 +102,19 @@ export function HeroVisual() {
         <span className="gradient-brand grid size-8 place-items-center rounded-lg text-white">
           <ShieldCheck className="size-4" strokeWidth={2} />
         </span>
-        <span className="font-heading text-sm font-semibold text-navy">Cyber Security</span>
+        <span className="font-heading text-sm font-semibold text-ink">Cyber Security</span>
       </div>
       <div className="absolute right-0 bottom-16 hidden items-center gap-2.5 rounded-xl border border-line bg-white px-3.5 py-2.5 shadow-lift sm:flex lg:-right-6">
         <span className="gradient-dark grid size-8 place-items-center rounded-lg text-white">
           <Bot className="size-4" strokeWidth={2} />
         </span>
-        <span className="font-heading text-sm font-semibold text-navy">AI & Otomasi</span>
+        <span className="font-heading text-sm font-semibold text-ink">AI & Otomasi</span>
       </div>
       <div className="absolute -bottom-2 left-6 hidden items-center gap-2.5 rounded-xl border border-line bg-white px-3.5 py-2.5 shadow-lift md:flex">
-        <span className="grid size-8 place-items-center rounded-lg bg-cyan text-white">
+        <span className="grid size-8 place-items-center rounded-lg bg-warm text-white">
           <Cpu className="size-4" strokeWidth={2} />
         </span>
-        <span className="font-heading text-sm font-semibold text-navy">IoT Solution</span>
+        <span className="font-heading text-sm font-semibold text-ink">IoT Solution</span>
       </div>
     </div>
   );

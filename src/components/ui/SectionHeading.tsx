@@ -33,9 +33,10 @@ export function SectionHeading({
         {label ? (
           <Chip
             variant="soft"
-            color="accent"
-            className="font-heading text-xs font-bold tracking-[0.14em]"
+            color="default"
+            className="gap-1.5 bg-mist font-heading text-xs font-bold tracking-[0.14em] text-ink"
           >
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-warm" />
             {label}
           </Chip>
         ) : null}
@@ -43,11 +44,12 @@ export function SectionHeading({
           id={id}
           className={cn(
             "font-heading text-[1.75rem] leading-tight font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]",
-            invert ? "text-white" : "text-navy",
+            invert ? "text-white" : "text-ink",
           )}
         >
           {title}
         </Heading>
+        <span aria-hidden="true" className="h-1 w-12 rounded-full bg-warm" />
         {description ? (
           <p
             className={cn(

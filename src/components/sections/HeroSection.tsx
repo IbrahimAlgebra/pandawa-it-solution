@@ -10,24 +10,25 @@ export function HeroSection() {
     <section
       id="beranda"
       aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-canvas to-canvas"
+      className="relative overflow-hidden bg-white"
     >
-      <div className="bg-dots pointer-events-none absolute inset-x-0 top-0 h-72 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      {/* <div className="bg-dots pointer-events-none absolute inset-x-0 top-0 h-72 [mask-image:linear-gradient(to_bottom,black,transparent)]" /> */}
 
       <div className="container-page relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-24">
         <div className="flex flex-col items-start gap-6">
           {/* <Chip
             variant="soft"
-            color="accent"
-            className="animate-enter font-heading text-[0.6875rem] font-bold tracking-[0.12em] sm:text-xs"
+            color="default"
+            className="animate-enter gap-1.5 bg-mist font-heading text-[0.6875rem] font-bold tracking-[0.12em] text-ink sm:text-xs"
           >
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-warm" />
             {heroContent.eyebrow}
           </Chip> */}
 
           <h1
             id="hero-title"
             style={{ "--enter-delay": "80ms" } as CSSProperties}
-            className="animate-enter font-heading text-[2.125rem] leading-[1.12] font-extrabold tracking-tight text-navy sm:text-5xl lg:text-[3.5rem]"
+            className="animate-enter font-heading text-[2.125rem] leading-[1.12] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]"
           >
             {heroContent.headline}
           </h1>
@@ -59,19 +60,19 @@ export function HeroSection() {
             </LinkButton>
           </div>
 
-          <p
+          {/* <p
             style={{ "--enter-delay": "320ms" } as CSSProperties}
-            className="animate-enter border-l-2 border-cyan pl-3 text-sm font-medium text-navy/80"
+            className="animate-enter border-l-2 border-warm pl-3 text-sm font-medium text-ink/80"
           >
             {heroContent.trustStatement}
-          </p>
+          </p> */}
         </div>
 
         <div
           style={{ "--enter-delay": "200ms" } as CSSProperties}
           className="animate-enter-right"
         >
-          <HeroVisual />
+          {/* <HeroVisual /> */}
         </div>
       </div>
     </section>

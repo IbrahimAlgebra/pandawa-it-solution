@@ -76,8 +76,8 @@ export function Navbar() {
                     className={cn(
                       "rounded-lg px-3.5 py-2 text-[0.9375rem] font-medium transition-colors",
                       isActive
-                        ? "bg-tint text-brand"
-                        : "text-ink-muted hover:bg-tint hover:text-brand",
+                        ? "text-brand"
+                        : "text-ink-muted hover:text-brand",
                     )}
                   >
                     {item.label}
@@ -89,10 +89,18 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <LinkButton href={navbarCta.href} size="md" className="hidden sm:inline-flex">
+          <LinkButton
+            href={navbarCta.href}
+            size="md"
+            className="hidden sm:inline-flex"
+          >
             {navbarCta.label}
           </LinkButton>
-          <MobileNavigation items={navigation} activeId={activeId} cta={navbarCta} />
+          <MobileNavigation
+            items={navigation}
+            activeId={activeId}
+            cta={navbarCta}
+          />
         </div>
       </div>
     </header>

@@ -62,7 +62,7 @@ export function ContactSection() {
               href={whatsappUrl ?? `#${CONSULTATION_FORM_ID}`}
               external={Boolean(whatsappUrl)}
               variant="secondary"
-              className="w-full bg-white text-navy hover:bg-white/90 sm:w-auto"
+              className="w-full bg-white text-ink hover:bg-white/90 sm:w-auto"
             >
               <MessageCircle aria-hidden="true" className="size-4" />
               {contactCta.label}
@@ -91,7 +91,7 @@ export function ContactSection() {
             id={CONSULTATION_FORM_ID}
             className="rounded-[1.5rem] bg-white p-6 shadow-lift sm:p-8"
           >
-            <h3 className="mb-6 font-heading text-xl font-bold text-navy">
+            <h3 className="mb-6 font-heading text-xl font-bold text-ink">
               Formulir Konsultasi
             </h3>
             <ContactForm />
