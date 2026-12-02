@@ -194,16 +194,3 @@ body {
   animation: enter-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--enter-delay, 0ms);
 }
-
-/* Brief ring around the consultation form after a service CTA. */
-@keyframes form-flash {
-  0% {
-    box-shadow: 0 0 0 0 rgb(22 184 232 / 0.7);
-  }
-  100% {
-    box-shadow: 0 0 0 14px rgb(22 184 232 / 0);
-  }
-}
-.form-flash {
-  animation: form-flash 1.4s ease-out;
-}
