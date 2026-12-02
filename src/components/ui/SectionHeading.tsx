@@ -1,4 +1,5 @@
 import { Chip } from "@heroui/react";
+import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
@@ -22,40 +23,42 @@ export function SectionHeading({
   as: Heading = "h2",
 }: SectionHeadingProps) {
   return (
-    <div
-      className={cn(
-        "flex max-w-3xl flex-col gap-4",
-        align === "center" ? "mx-auto items-center text-center" : "items-start text-left",
-      )}
-    >
-      {label ? (
-        <Chip
-          variant="soft"
-          color="accent"
-          className="font-heading text-xs font-bold tracking-[0.14em]"
-        >
-          {label}
-        </Chip>
-      ) : null}
-      <Heading
-        id={id}
+    <Reveal className={cn("w-full", align === "center" ? "mx-auto max-w-3xl" : "max-w-3xl")}>
+      <div
         className={cn(
-          "font-heading text-[1.75rem] leading-tight font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]",
-          invert ? "text-white" : "text-navy",
+          "flex max-w-3xl flex-col gap-4",
+          align === "center" ? "mx-auto items-center text-center" : "items-start text-left",
         )}
       >
-        {title}
-      </Heading>
-      {description ? (
-        <p
+        {label ? (
+          <Chip
+            variant="soft"
+            color="accent"
+            className="font-heading text-xs font-bold tracking-[0.14em]"
+          >
+            {label}
+          </Chip>
+        ) : null}
+        <Heading
+          id={id}
           className={cn(
-            "text-base leading-relaxed sm:text-[1.0625rem]",
-            invert ? "text-white/80" : "text-ink-muted",
+            "font-heading text-[1.75rem] leading-tight font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]",
+            invert ? "text-white" : "text-navy",
           )}
         >
-          {description}
-        </p>
-      ) : null}
-    </div>
+          {title}
+        </Heading>
+        {description ? (
+          <p
+            className={cn(
+              "text-base leading-relaxed sm:text-[1.0625rem]",
+              invert ? "text-white/80" : "text-ink-muted",
+            )}
+          >
+            {description}
+          </p>
+        ) : null}
+      </div>
+    </Reveal>
   );
 }

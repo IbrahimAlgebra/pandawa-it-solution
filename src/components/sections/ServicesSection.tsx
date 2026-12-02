@@ -1,4 +1,5 @@
 import { ServiceCard } from "@/components/sections/ServiceCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { services, servicesIntro } from "@/data/services";
 
@@ -13,11 +14,11 @@ export function ServicesSection() {
           description={servicesIntro.description}
         />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {services.map((service) => (
+          {services.map((service, index) => (
             <li key={service.id} className="flex">
-              <div className="w-full">
+              <Reveal className="w-full" delay={(index % 3) * 90}>
                 <ServiceCard service={service} />
-              </div>
+              </Reveal>
             </li>
           ))}
         </ul>

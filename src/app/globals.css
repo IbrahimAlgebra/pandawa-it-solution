@@ -54,6 +54,8 @@ html {
 }
 
 body {
+  /* clip (not hidden) so position: sticky keeps working; contains reveal slides. */
+  overflow-x: clip;
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -132,4 +134,76 @@ body {
 @utility bg-dots {
   background-image: radial-gradient(rgb(8 121 217 / 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+/* ------------------------------------------------------------------
+   Motion
+   ------------------------------------------------------------------ */
+
+/* Scroll reveal (see components/ui/Reveal.tsx). */
+[data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+/* Zig-zag timeline: slide in from the side it sits on (desktop only). */
+@media (min-width: 768px) {
+  [data-reveal="hidden"][data-reveal-dir="left"] {
+    transform: translateX(-40px);
+  }
+  [data-reveal="hidden"][data-reveal-dir="right"] {
+    transform: translateX(40px);
+  }
+}
+
+/* Hero entrance: pure CSS, so it also runs before hydration. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-enter {
+  animation: enter-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+.animate-enter-right {
+  animation: enter-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Brief ring around the consultation form after a service CTA. */
+@keyframes form-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgb(22 184 232 / 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(22 184 232 / 0);
+  }
+}
+.form-flash {
+  animation: form-flash 1.4s ease-out;
 }

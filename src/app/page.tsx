@@ -1,3 +1,4 @@
+import { ConsultationProvider } from "@/components/providers/ConsultationProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppFloatingButton } from "@/components/layout/WhatsAppFloatingButton";
@@ -19,15 +20,17 @@ export default function Home() {
         Lewati ke konten utama
       </a>
       <Navbar />
-      <main id="konten-utama" className="flex-1">
-        <HeroSection />
-        <ServicesSection />
-        <WhyChooseUsSection />
-        <PortfolioSection />
-        <ProcessSection />
-        <FAQSection />
-        <ContactSection />
-      </main>
+      <ConsultationProvider>
+        <main id="konten-utama" className="flex-1">
+          <HeroSection />
+          <ServicesSection />
+          <WhyChooseUsSection />
+          <PortfolioSection />
+          <ProcessSection />
+          <FAQSection />
+          <ContactSection />
+        </main>
+      </ConsultationProvider>
       <Footer />
       <WhatsAppFloatingButton />
     </>

@@ -2,7 +2,7 @@
 
 import { Button, Card, Modal, useOverlayState } from "@heroui/react";
 import { ArrowRight, Check } from "lucide-react";
-import { LinkButton } from "@/components/ui/LinkButton";
+import { useConsultation } from "@/components/providers/ConsultationProvider";
 import { ServiceIcon } from "@/components/ui/icons";
 import type { Service } from "@/types";
 
@@ -13,6 +13,7 @@ import type { Service } from "@/types";
  */
 export function ServiceCard({ service }: { service: Service }) {
   const state = useOverlayState();
+  const { startConsultation } = useConsultation();
 
   return (
     <Card
@@ -78,10 +79,18 @@ export function ServiceCard({ service }: { service: Service }) {
               </ul>
             </Modal.Body>
             <Modal.Footer>
-              <LinkButton href="#kontak" fullWidth onClick={state.close}>
+              <Button
+                fullWidth
+                size="lg"
+                className="rounded-xl font-semibold"
+                onPress={() => {
+                  state.close();
+                  startConsultation(service.id);
+                }}
+              >
                 Diskusikan Kebutuhan Ini
                 <ArrowRight aria-hidden="true" className="size-4" />
-              </LinkButton>
+              </Button>
             </Modal.Footer>
           </Modal.Dialog>
         </Modal.Container>
