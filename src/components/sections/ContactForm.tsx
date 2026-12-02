@@ -165,7 +165,7 @@ export function ContactForm({ initialService = null }: { initialService?: string
 
       <div aria-live="polite" className="min-h-0 text-sm leading-relaxed">
         {status.kind === "opened-whatsapp" ? (
-          <p className="rounded-xl bg-tint px-4 py-3 text-navy">
+          <p className="rounded-xl bg-tint px-4 py-3 text-ink">
             WhatsApp dibuka dengan detail Anda sudah terisi. Pesan baru terkirim setelah Anda
             menekan tombol kirim di WhatsApp.
           </p>

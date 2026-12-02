@@ -18,16 +18,17 @@ export function HeroSection() {
         <div className="flex flex-col items-start gap-6">
           <Chip
             variant="soft"
-            color="accent"
-            className="animate-enter font-heading text-[0.6875rem] font-bold tracking-[0.12em] sm:text-xs"
+            color="default"
+            className="animate-enter gap-1.5 bg-mist font-heading text-[0.6875rem] font-bold tracking-[0.12em] text-ink sm:text-xs"
           >
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-warm" />
             {heroContent.eyebrow}
           </Chip>
 
           <h1
             id="hero-title"
             style={{ "--enter-delay": "80ms" } as CSSProperties}
-            className="animate-enter font-heading text-[2.125rem] leading-[1.12] font-extrabold tracking-tight text-navy sm:text-5xl lg:text-[3.5rem]"
+            className="animate-enter font-heading text-[2.125rem] leading-[1.12] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]"
           >
             {heroContent.headline}
           </h1>
@@ -58,7 +59,7 @@ export function HeroSection() {
 
           <p
             style={{ "--enter-delay": "320ms" } as CSSProperties}
-            className="animate-enter border-l-2 border-cyan pl-3 text-sm font-medium text-navy/80"
+            className="animate-enter border-l-2 border-warm pl-3 text-sm font-medium text-ink/80"
           >
             {heroContent.trustStatement}
           </p>

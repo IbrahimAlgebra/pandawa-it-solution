@@ -73,7 +73,7 @@ export function FeatureCard({ feature, index, size }: FeatureCardProps) {
       />
 
       <div className={cn("flex flex-col gap-3 p-6", isLarge && "sm:p-8")}>
-        <span className="grid size-11 place-items-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm">
+        <span className="grid size-11 place-items-center rounded-xl bg-warm text-white shadow-soft">
           <FeatureIcon name={feature.icon} className="size-5" />
         </span>
         <Card.Header className="gap-2">

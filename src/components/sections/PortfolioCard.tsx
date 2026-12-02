@@ -32,12 +32,12 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <Chip size="sm" variant="soft" color="accent" className="w-fit">
+        <Chip size="sm" variant="soft" color="default" className="w-fit bg-mist text-ink">
           {item.category}
         </Chip>
         <Card.Header className="gap-2">
           <Card.Title
-            className="font-heading text-lg font-bold text-navy"
+            className="font-heading text-lg font-bold text-ink"
           >
             {item.name}
           </Card.Title>

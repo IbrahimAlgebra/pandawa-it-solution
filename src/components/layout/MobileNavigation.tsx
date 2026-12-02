@@ -21,7 +21,7 @@ export function MobileNavigation({ items, activeId, cta }: MobileNavigationProps
         isIconOnly
         variant="ghost"
         aria-label="Buka menu navigasi"
-        className="rounded-xl text-navy lg:hidden"
+        className="rounded-xl text-ink lg:hidden"
         onPress={state.open}
       >
         <Menu aria-hidden="true" className="size-6" />
@@ -31,7 +31,7 @@ export function MobileNavigation({ items, activeId, cta }: MobileNavigationProps
           <Drawer.Dialog aria-label="Menu navigasi">
             <Drawer.CloseTrigger />
             <Drawer.Header>
-              <Drawer.Heading className="font-heading text-navy">Menu</Drawer.Heading>
+              <Drawer.Heading className="font-heading text-ink">Menu</Drawer.Heading>
             </Drawer.Header>
             <Drawer.Body>
               <nav aria-label="Navigasi utama (mobile)">

@@ -17,7 +17,7 @@ export function ServicesSection() {
           {services.map((service, index) => (
             <li key={service.id} className="flex">
               <Reveal className="w-full" delay={(index % 3) * 90}>
-                <ServiceCard service={service} />
+                <ServiceCard service={service} tone={index % 2 === 0 ? "brand" : "warm"} />
               </Reveal>
             </li>
           ))}

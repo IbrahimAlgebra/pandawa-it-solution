@@ -40,7 +40,7 @@ export function PortfolioSection() {
                 <Lightbulb aria-hidden="true" className="size-7" strokeWidth={1.75} />
               </span>
               <div className="relative flex max-w-xl flex-col gap-3">
-                <h3 className="font-heading text-2xl font-bold text-navy sm:text-[1.75rem]">
+                <h3 className="font-heading text-2xl font-bold text-ink sm:text-[1.75rem]">
                   {portfolioEmptyState.title}
                 </h3>
                 <p className="text-base leading-relaxed text-ink-muted">

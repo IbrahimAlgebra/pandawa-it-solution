@@ -13,7 +13,7 @@ export function FAQAccordion({ items }: { items: FaqItem[] }) {
       {items.map((item, index) => (
         <Accordion.Item key={item.question} id={`faq-${index}`}>
           <Accordion.Heading>
-            <Accordion.Trigger className="gap-4 px-5 py-5 text-left font-heading text-base font-semibold text-navy sm:px-6 sm:text-[1.0625rem]">
+            <Accordion.Trigger className="gap-4 px-5 py-5 text-left font-heading text-base font-semibold text-ink sm:px-6 sm:text-[1.0625rem]">
               {item.question}
               <Accordion.Indicator>
                 <ChevronDown aria-hidden="true" className="size-5 text-brand" />
