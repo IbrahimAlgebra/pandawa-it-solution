@@ -13,6 +13,7 @@ import {
 } from "@heroui/react";
 import { useState } from "react";
 import { Send } from "lucide-react";
+import { useConsultation } from "@/components/providers/ConsultationProvider";
 import { getWhatsAppUrl, serviceOptions } from "@/data/contact";
 
 type Status =
@@ -45,7 +46,7 @@ function validatePhone(value: string) {
  */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const [service, setService] = useState<string | null>(null);
+  const { service, setService } = useConsultation();
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -82,44 +83,42 @@ export function ContactForm() {
       aria-label="Formulir konsultasi"
       className="flex flex-col gap-5"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <TextField isRequired name="name" variant="secondary" autoComplete="name">
-          <Label>Nama Lengkap</Label>
-          <Input placeholder="Nama Anda" />
-          <FieldError />
-        </TextField>
+      <TextField isRequired name="name" variant="secondary" autoComplete="name">
+        <Label>Nama Lengkap</Label>
+        <Input placeholder="Nama Anda" />
+        <FieldError />
+      </TextField>
 
-        <TextField name="company" variant="secondary" autoComplete="organization">
-          <Label>Nama Perusahaan / Institusi</Label>
-          <Input placeholder="Opsional" />
-        </TextField>
+      <TextField name="company" variant="secondary" autoComplete="organization">
+        <Label>Nama Perusahaan / Institusi</Label>
+        <Input placeholder="Opsional" />
+      </TextField>
 
-        <TextField
-          isRequired
-          name="email"
-          type="email"
-          variant="secondary"
-          autoComplete="email"
-          validate={validateEmail}
-        >
-          <Label>Email</Label>
-          <Input placeholder="nama@perusahaan.com" />
-          <FieldError />
-        </TextField>
+      <TextField
+        isRequired
+        name="email"
+        type="email"
+        variant="secondary"
+        autoComplete="email"
+        validate={validateEmail}
+      >
+        <Label>Email</Label>
+        <Input placeholder="nama@perusahaan.com" />
+        <FieldError />
+      </TextField>
 
-        <TextField
-          isRequired
-          name="phone"
-          type="tel"
-          variant="secondary"
-          autoComplete="tel"
-          validate={validatePhone}
-        >
-          <Label>Nomor WhatsApp</Label>
-          <Input placeholder="08xxxxxxxxxx" inputMode="tel" />
-          <FieldError />
-        </TextField>
-      </div>
+      <TextField
+        isRequired
+        name="phone"
+        type="tel"
+        variant="secondary"
+        autoComplete="tel"
+        validate={validatePhone}
+      >
+        <Label>Nomor WhatsApp</Label>
+        <Input placeholder="08xxxxxxxxxx" inputMode="tel" />
+        <FieldError />
+      </TextField>
 
       <Select
         isRequired

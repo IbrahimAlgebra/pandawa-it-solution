@@ -20,6 +20,9 @@ export const contactConfig = {
   isConsultationFree: false,
 };
 
+/** DOM id of the consultation form card (scroll target for service CTAs). */
+export const CONSULTATION_FORM_ID = "formulir-konsultasi";
+
 export const placeholders = {
   whatsapp: "[Nomor WhatsApp]",
   email: "[Alamat Email]",

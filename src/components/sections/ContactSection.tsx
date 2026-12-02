@@ -1,8 +1,15 @@
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { contactConfig, contactCta, getWhatsAppUrl, placeholders } from "@/data/contact";
+import {
+  CONSULTATION_FORM_ID,
+  contactConfig,
+  contactCta,
+  getWhatsAppUrl,
+  placeholders,
+} from "@/data/contact";
 
 export function ContactSection() {
   const whatsappUrl = getWhatsAppUrl(
@@ -52,7 +59,7 @@ export function ContactSection() {
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <LinkButton
-              href={whatsappUrl ?? "#formulir-konsultasi"}
+              href={whatsappUrl ?? `#${CONSULTATION_FORM_ID}`}
               external={Boolean(whatsappUrl)}
               variant="secondary"
               className="w-full bg-white text-navy hover:bg-white/90 sm:w-auto"
@@ -79,15 +86,17 @@ export function ContactSection() {
           </ul>
         </div>
 
-        <div
-          id="formulir-konsultasi"
-          className="rounded-[1.5rem] bg-white p-6 shadow-lift sm:p-8"
-        >
-          <h3 className="mb-6 font-heading text-xl font-bold text-navy">
-            Formulir Konsultasi
-          </h3>
-          <ContactForm />
-        </div>
+        <Reveal direction="right" delay={120}>
+          <div
+            id={CONSULTATION_FORM_ID}
+            className="rounded-[1.5rem] bg-white p-6 shadow-lift sm:p-8"
+          >
+            <h3 className="mb-6 font-heading text-xl font-bold text-navy">
+              Formulir Konsultasi
+            </h3>
+            <ContactForm />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

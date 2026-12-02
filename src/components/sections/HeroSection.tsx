@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Chip } from "@heroui/react";
 import { HeroVisual } from "@/components/sections/HeroVisual";
@@ -18,23 +19,30 @@ export function HeroSection() {
           <Chip
             variant="soft"
             color="accent"
-            className="font-heading text-[0.6875rem] font-bold tracking-[0.12em] sm:text-xs"
+            className="animate-enter font-heading text-[0.6875rem] font-bold tracking-[0.12em] sm:text-xs"
           >
             {heroContent.eyebrow}
           </Chip>
 
           <h1
             id="hero-title"
-            className="font-heading text-[2.125rem] leading-[1.12] font-extrabold tracking-tight text-navy sm:text-5xl lg:text-[3.5rem]"
+            style={{ "--enter-delay": "80ms" } as CSSProperties}
+            className="animate-enter font-heading text-[2.125rem] leading-[1.12] font-extrabold tracking-tight text-navy sm:text-5xl lg:text-[3.5rem]"
           >
             {heroContent.headline}
           </h1>
 
-          <p className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
+          <p
+            style={{ "--enter-delay": "160ms" } as CSSProperties}
+            className="animate-enter max-w-xl text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]"
+          >
             {heroContent.description}
           </p>
 
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <div
+            style={{ "--enter-delay": "240ms" } as CSSProperties}
+            className="animate-enter flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+          >
             <LinkButton href={heroContent.primaryCta.href} className="w-full sm:w-auto">
               {heroContent.primaryCta.label}
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -48,12 +56,20 @@ export function HeroSection() {
             </LinkButton>
           </div>
 
-          <p className="border-l-2 border-cyan pl-3 text-sm font-medium text-navy/80">
+          <p
+            style={{ "--enter-delay": "320ms" } as CSSProperties}
+            className="animate-enter border-l-2 border-cyan pl-3 text-sm font-medium text-navy/80"
+          >
             {heroContent.trustStatement}
           </p>
         </div>
 
-        <HeroVisual />
+        <div
+          style={{ "--enter-delay": "200ms" } as CSSProperties}
+          className="animate-enter-right"
+        >
+          <HeroVisual />
+        </div>
       </div>
     </section>
   );
