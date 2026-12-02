@@ -35,9 +35,9 @@ export const features: Feature[] = [
     icon: "target",
   },
   {
-    title: "Mendukung Pertumbuhan Bisnis",
+    title: "Business Growth",
     description:
-      "Teknologi yang kami kembangkan diarahkan untuk membantu meningkatkan efisiensi dan mendukung perkembangan bisnis.",
+      "Teknologi diarahkan untuk meningkatkan efisiensi pertumbuhan bisnis.",
     icon: "trending-up",
   },
 ];

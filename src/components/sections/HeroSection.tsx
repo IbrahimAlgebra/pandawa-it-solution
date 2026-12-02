@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { HeroVisual } from "@/components/sections/HeroVisual";
 import { LinkButton } from "@/components/ui/LinkButton";
@@ -11,19 +12,21 @@ export function HeroSection() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden bg-white"
     >
-      {/* <div className="bg-dots pointer-events-none absolute inset-x-0 top-0 h-72 [mask-image:linear-gradient(to_bottom,black,transparent)]" /> */}
+      <Image
+        src="/images/hero3.jpg"
+        alt=""
+        aria-hidden="true"
+        fill
+        priority
+        className="pointer-events-none object-cover object-center brightness-50 contrast-100"
+      />
 
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-linear-to-r from-white/95 via-white/50 to-transparent"
+      />
       <div className="container-page relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-24">
         <div className="flex flex-col items-start gap-6">
-          {/* <Chip
-            variant="soft"
-            color="default"
-            className="animate-enter gap-1.5 bg-mist font-heading text-[0.6875rem] font-bold tracking-[0.12em] text-ink sm:text-xs"
-          >
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-warm" />
-            {heroContent.eyebrow}
-          </Chip> */}
-
           <h1
             id="hero-title"
             style={{ "--enter-delay": "80ms" } as CSSProperties}

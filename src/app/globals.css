@@ -18,11 +18,13 @@
   --color-tint: #eaf3fb;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui,
-    sans-serif;
+  --font-heading:
+    var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(8 44 104 / 0.04), 0 8px 24px rgb(8 44 104 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(8 44 104 / 0.04), 0 16px 40px rgb(8 44 104 / 0.12);
+  --shadow-soft:
+    0 1px 2px rgb(8 44 104 / 0.04), 0 8px 24px rgb(8 44 104 / 0.06);
+  --shadow-lift:
+    0 2px 4px rgb(8 44 104 / 0.04), 0 16px 40px rgb(8 44 104 / 0.12);
 }
 
 /* Map HeroUI semantic variables onto the Pandawa palette.
@@ -195,43 +197,38 @@ body {
   animation-delay: var(--enter-delay, 0ms);
 }
 
-/* Soft mesh gradients in the style of HeroUI's avatar backgrounds.
-   Pastel on purpose: dark ink text stays above 4.5:1 on every stop. */
+/* Soft mesh gradients ala avatar HeroUI. Warnanya semi-transparan di atas
+   putih, jadi kartu terlihat redup dan tidak menyilaukan. */
 .hue-blue {
-  background-color: #bfdbfe;
-  background-image:
-    radial-gradient(circle at 18% 22%, #60a5fa 0, transparent 55%),
-    radial-gradient(circle at 85% 78%, #a5b4fc 0, transparent 60%);
+  background: linear-gradient(
+    310deg,
+    color-mix(in oklch, #60a5fa 35%, white),
+    color-mix(in oklch, #60a5fa 1%, white)
+  );
 }
+
 .hue-purple {
-  background-color: #e9d5ff;
-  background-image:
-    radial-gradient(circle at 18% 22%, #c084fc 0, transparent 55%),
-    radial-gradient(circle at 85% 78%, #f0abfc 0, transparent 60%);
+  background: linear-gradient(
+    310deg,
+    color-mix(in oklch, #c084fc 35%, white),
+    color-mix(in oklch, #c084fc 1%, white)
+  );
 }
-.hue-red {
-  background-color: #fecaca;
-  background-image:
-    radial-gradient(circle at 18% 22%, #f87171 0, transparent 55%),
-    radial-gradient(circle at 85% 78%, #fda4af 0, transparent 60%);
-}
-.hue-green {
-  background-color: #bbf7d0;
-  background-image:
-    radial-gradient(circle at 18% 22%, #4ade80 0, transparent 55%),
-    radial-gradient(circle at 85% 78%, #5eead4 0, transparent 60%);
-}
-.hue-amber {
-  background-color: #fde68a;
-  background-image:
-    radial-gradient(circle at 18% 22%, #fbbf24 0, transparent 55%),
-    radial-gradient(circle at 85% 78%, #fdba74 0, transparent 60%);
-}
+
 .hue-cyan {
-  background-color: #a5f3fc;
-  background-image:
-    radial-gradient(circle at 18% 22%, #22d3ee 0, transparent 55%),
-    radial-gradient(circle at 85% 78%, #93c5fd 0, transparent 60%);
+  background: linear-gradient(
+    310deg,
+    color-mix(in oklch, #22d3ee 35%, white),
+    color-mix(in oklch, #22d3ee 1%, white)
+  );
+}
+
+/* Carousel: sembunyikan scrollbar, scroll sentuh/trackpad tetap native. */
+.carousel-scroll {
+  scrollbar-width: none;
+}
+.carousel-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 /* Endless services carousel: two identical halves, translate by -50%. */

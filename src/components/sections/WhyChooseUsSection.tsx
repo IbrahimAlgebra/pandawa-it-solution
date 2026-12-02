@@ -1,4 +1,7 @@
-import { FeatureCard, type FeatureCardSize } from "@/components/sections/FeatureCard";
+import {
+  FeatureCard,
+  type FeatureCardSize,
+} from "@/components/sections/FeatureCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { features, featuresIntro } from "@/data/features";
@@ -21,7 +24,7 @@ export function WhyChooseUsSection() {
     <section
       id="tentang"
       aria-labelledby="why-title"
-      className="section-y relative overflow-hidden bg-canvas"
+      className="section-y relative overflow-hidden bg-canva"
     >
       <div className="container-page relative flex flex-col gap-12 lg:gap-14">
         <SectionHeading
@@ -36,7 +39,11 @@ export function WhyChooseUsSection() {
             return (
               <li key={feature.title} className={`flex ${layout.cell}`}>
                 <Reveal className="w-full" delay={index * 90}>
-                  <FeatureCard feature={feature} index={index} size={layout.size} />
+                  <FeatureCard
+                    feature={feature}
+                    index={index}
+                    size={layout.size}
+                  />
                 </Reveal>
               </li>
             );
