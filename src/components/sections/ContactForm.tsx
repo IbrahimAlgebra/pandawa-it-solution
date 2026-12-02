@@ -13,7 +13,6 @@ import {
 } from "@heroui/react";
 import { useState } from "react";
 import { Send } from "lucide-react";
-import { useConsultation } from "@/components/providers/ConsultationProvider";
 import { getWhatsAppUrl, serviceOptions } from "@/data/contact";
 
 type Status =
@@ -44,9 +43,9 @@ function validatePhone(value: string) {
  * the visitor sends them. Otherwise the form says plainly that it is not yet
  * connected, instead of pretending the message was delivered.
  */
-export function ContactForm() {
+export function ContactForm({ initialService = null }: { initialService?: string | null }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const { service, setService } = useConsultation();
+  const [service, setService] = useState<string | null>(initialService);
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
