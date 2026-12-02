@@ -27,7 +27,7 @@ export default function Home() {
         <ProcessSection />
         <FAQSection />
         <ContactSection />
-    </main>
+      </main>
       <Footer />
       <WhatsAppFloatingButton />
     </>
