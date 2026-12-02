@@ -2,7 +2,7 @@
 
 import { Button, Card, Modal, useOverlayState } from "@heroui/react";
 import { ArrowRight, Check } from "lucide-react";
-import { useConsultation } from "@/components/providers/ConsultationProvider";
+import { ContactForm } from "@/components/sections/ContactForm";
 import { ServiceIcon } from "@/components/ui/icons";
 import type { Service } from "@/types";
 
@@ -13,7 +13,7 @@ import type { Service } from "@/types";
  */
 export function ServiceCard({ service }: { service: Service }) {
   const state = useOverlayState();
-  const { startConsultation } = useConsultation();
+  const formState = useOverlayState();
 
   return (
     <Card
@@ -83,15 +83,32 @@ export function ServiceCard({ service }: { service: Service }) {
                 fullWidth
                 size="lg"
                 className="rounded-xl font-semibold"
-                onPress={() => {
-                  state.close();
-                  startConsultation(service.id);
-                }}
+                onPress={formState.open}
               >
                 Diskusikan Kebutuhan Ini
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Button>
             </Modal.Footer>
+
+            {/* Second modal, nested so closing it returns to the service details. */}
+            <Modal.Backdrop isOpen={formState.isOpen} onOpenChange={formState.setOpen}>
+              <Modal.Container scroll="inside">
+                <Modal.Dialog className="sm:max-w-[520px]">
+                  <Modal.CloseTrigger />
+                  <Modal.Header>
+                    <Modal.Icon className="bg-tint text-brand">
+                      <ServiceIcon name={service.icon} className="size-5" />
+                    </Modal.Icon>
+                    <Modal.Heading className="font-heading text-navy">
+                      Konsultasi {service.title}
+                    </Modal.Heading>
+                  </Modal.Header>
+                  <Modal.Body>
+                    <ContactForm initialService={service.id} />
+                  </Modal.Body>
+                </Modal.Dialog>
+              </Modal.Container>
+            </Modal.Backdrop>
           </Modal.Dialog>
         </Modal.Container>
       </Modal.Backdrop>
