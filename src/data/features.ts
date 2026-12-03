@@ -21,23 +21,27 @@ export const features: Feature[] = [
     description:
       "Kami mengutamakan kualitas solusi dan komunikasi yang transparan dalam setiap proses kerja sama.",
     icon: "handshake",
+    imageSrc: "/images/why/solusi-terpercaya.jpg",
   },
   {
     title: "Tim Berpengalaman",
     description:
       "Didukung kemampuan teknis dan pemahaman terhadap berbagai kebutuhan teknologi informasi.",
     icon: "users",
+    imageSrc: "/images/why/tim-berpengalaman.jpg",
   },
   {
     title: "Sesuai Kebutuhan",
     description:
       "Setiap solusi dirancang berdasarkan kebutuhan, skala, dan tujuan bisnis Anda.",
     icon: "target",
+    imageSrc: "/images/why/sesuai-kebutuhan.jpg",
   },
   {
     title: "Business Growth",
     description:
       "Teknologi diarahkan untuk meningkatkan efisiensi pertumbuhan bisnis.",
     icon: "trending-up",
+    imageSrc: "/images/why/business-growth.jpg",
   },
 ];

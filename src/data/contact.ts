@@ -10,12 +10,10 @@ import type { ServiceOption } from "@/types";
  *   NEXT_PUBLIC_OFFICE_ADDRESS
  */
 export const contactConfig = {
-  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(
-    /\D/g,
-    "",
-  ),
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
-  address: process.env.NEXT_PUBLIC_OFFICE_ADDRESS ?? "",
+  whatsappNumber: "6281234567890",
+  email: "pandawa-it-solution@gmail.com",
+  address:
+    "Jl. Dr. Ir. H. Soekarno No. 175, Klampis Ngasem, Kec. Sukolilo, Surabaya, Jawa Timur 60116",
   /**
    * Set to true only after the business owner confirms consultations are free.
    * Until then the neutral CTA label is used.

@@ -23,8 +23,8 @@ export default function Home() {
         <HeroSection />
         <WhyChooseUsSection />
         <ServicesSection />
-        <PortfolioSection />
         <ProcessSection />
+        <PortfolioSection />
         {/* <FAQSection /> */}
         <ContactSection />
       </main>

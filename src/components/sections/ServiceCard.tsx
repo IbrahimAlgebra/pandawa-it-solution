@@ -14,6 +14,12 @@ const serviceBackgrounds: Record<string, string> = {
   website: "/images/services/website.jpg",
   "sistem-it": "/images/services/sistem-it.jpg",
   maintenance: "/images/services/maintenance.jpg",
+  bot: "/images/services/bot.jpg",
+  "cyber-security": "/images/services/cyber-security.jpg",
+  "ai-otomasi": "/images/services/ai-otomasi.jpg",
+  iot: "/images/services/iot.jpg",
+  konsultan: "/images/services/konsultan.jpg",
+  lainnya: "/images/services/lainnya.jpg",
 };
 
 export function ServiceCard({
@@ -31,7 +37,7 @@ export function ServiceCard({
     <Card
       variant="default"
       className={cn(
-        "group h-full min-h-60 justify-between gap-6 overflow-hidden rounded-3xl  p-0 shadow-soft transition-shadow duration-200 hover:shadow-lift",
+        "group h-full min-h-80 justify-between gap-6 overflow-hidden rounded-3xl  p-0 shadow-soft transition-shadow duration-200 hover:shadow-lift",
         // `hue-${hue}`,
       )}
     >
@@ -73,18 +79,18 @@ export function ServiceCard({
 
       <Modal.Backdrop isOpen={state.isOpen} onOpenChange={state.setOpen}>
         <Modal.Container scroll="inside">
-          <Modal.Dialog className="sm:max-w-130">
+          <Modal.Dialog className="sm:max-w-130 p-8">
             <Modal.CloseTrigger />
             <Modal.Header>
-              <Modal.Icon className="bg-tint text-brand">
+              {/* <Modal.Icon className="bg-tint text-brand">
                 <ServiceIcon name={service.icon} className="size-5" />
-              </Modal.Icon>
-              <Modal.Heading className="font-heading text-ink">
+              </Modal.Icon> */}
+              <Modal.Heading className="font-heading text-ink text-xl">
                 {service.title}
               </Modal.Heading>
             </Modal.Header>
             <Modal.Body className="flex flex-col gap-4">
-              <p className="font-heading text-base font-semibold text-ink">
+              <p className="font-heading text-base text-ink/90">
                 {service.headline}
               </p>
               <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
@@ -126,13 +132,13 @@ export function ServiceCard({
               onOpenChange={formState.setOpen}
             >
               <Modal.Container scroll="inside">
-                <Modal.Dialog className="sm:max-w-130">
+                <Modal.Dialog className="sm:max-w-130 p-8">
                   <Modal.CloseTrigger />
                   <Modal.Header>
-                    <Modal.Icon className="bg-tint text-brand">
+                    {/* <Modal.Icon className="bg-tint text-brand">
                       <ServiceIcon name={service.icon} className="size-5" />
-                    </Modal.Icon>
-                    <Modal.Heading className="font-heading text-ink">
+                    </Modal.Icon> */}
+                    <Modal.Heading className="font-heading text-ink text-xl mb-5">
                       Konsultasi {service.title}
                     </Modal.Heading>
                   </Modal.Header>

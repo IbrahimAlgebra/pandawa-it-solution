@@ -10,6 +10,7 @@ import {
   getWhatsAppUrl,
   placeholders,
 } from "@/data/contact";
+import Image from "next/image";
 
 export function ContactSection() {
   const whatsappUrl = getWhatsAppUrl(
@@ -41,6 +42,20 @@ export function ContactSection() {
       aria-labelledby="contact-title"
       className="gradient-dark section-y relative overflow-hidden"
     >
+      <Image
+        src="/images/customer-service.jpg"
+        alt=""
+        aria-hidden="true"
+        fill
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center opacity-35 brightness-75"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-slate-950/80 via-slate-950/70 to-slate-900/85"
+      />
+
       <div className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-cyan/25 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 -left-24 size-96 rounded-full bg-cyan/10 blur-3xl" />
 
@@ -53,9 +68,9 @@ export function ContactSection() {
             align="left"
             invert
           />
-          <p className="border-l-2 border-cyan pl-3 text-base font-medium text-white/90">
+          {/* <p className="border-l-2 border-cyan pl-3 text-base font-medium text-white/90">
             {contactCta.supportingText}
-          </p>
+          </p> */}
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <LinkButton
@@ -71,7 +86,10 @@ export function ContactSection() {
 
           <ul className="flex flex-col gap-4 border-t border-white/15 pt-6">
             {details.map((detail) => (
-              <li key={detail.label} className="flex items-start gap-3 text-white/85">
+              <li
+                key={detail.label}
+                className="flex items-start gap-3 text-white/85"
+              >
                 <span className="mt-0.5 text-cyan" aria-hidden="true">
                   {detail.icon}
                 </span>

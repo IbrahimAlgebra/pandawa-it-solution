@@ -2,10 +2,10 @@ import type { NavItem } from "@/types";
 
 export const navigation: NavItem[] = [
   { label: "Beranda", href: "#beranda", sectionId: "beranda" },
-  { label: "Layanan", href: "#layanan", sectionId: "layanan" },
   { label: "Tentang Kami", href: "#tentang", sectionId: "tentang" },
+  { label: "Layanan", href: "#layanan", sectionId: "layanan" },
   { label: "Portfolio", href: "#portfolio", sectionId: "portfolio" },
-  { label: "FAQ", href: "#faq", sectionId: "faq" },
+  // { label: "FAQ", href: "#faq", sectionId: "faq" },
   { label: "Kontak", href: "#kontak", sectionId: "kontak" },
 ];
 
