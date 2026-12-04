@@ -135,7 +135,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 text-center text-sm text-ink sm:text-left">
+        <div className="mt-12 border-t border-ink/20 pt-6 text-center text-sm text-ink sm:text-left">
           {footerContent.copyright}
         </div>
       </div>

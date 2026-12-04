@@ -51,7 +51,7 @@ export function ServiceCard({
           className="pointer-events-none object-cover object-center brightness-40 contrast-100 transition-transform duration-500 group-hover:scale-105"
         />
       )}
-      <div className="relative z-10 flex flex-col gap-5 p-10">
+      <div className="relative z-10 flex flex-col gap-5 p-6 sm:p-8">
         <Card.Header className="gap-2">
           <Card.Title className="font-heading text-xl font-bold text-canvas">
             {service.title}
@@ -62,7 +62,7 @@ export function ServiceCard({
         </Card.Header>
       </div>
 
-      <Card.Footer className="relative z-10 p-10">
+      <Card.Footer className="relative z-10 px-10 py-8">
         <Button
           variant="secondary"
           onPress={state.open}
@@ -79,7 +79,7 @@ export function ServiceCard({
 
       <Modal.Backdrop isOpen={state.isOpen} onOpenChange={state.setOpen}>
         <Modal.Container scroll="inside">
-          <Modal.Dialog className="sm:max-w-130 p-8">
+          <Modal.Dialog className="sm:max-w-130 p-6 sm:p-8">
             <Modal.CloseTrigger />
             <Modal.Header>
               {/* <Modal.Icon className="bg-tint text-brand">
@@ -132,7 +132,7 @@ export function ServiceCard({
               onOpenChange={formState.setOpen}
             >
               <Modal.Container scroll="inside">
-                <Modal.Dialog className="sm:max-w-130 p-8">
+                <Modal.Dialog className="sm:max-w-130 p-6 sm:p-8">
                   <Modal.CloseTrigger />
                   <Modal.Header>
                     {/* <Modal.Icon className="bg-tint text-brand">

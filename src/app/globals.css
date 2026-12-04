@@ -35,7 +35,7 @@
   --background: #f3f7fc;
   --foreground: #101828;
   --muted: #667085;
-  --border: #e5edf5;
+  /* --border: #e5edf5; */
   --separator: #e5edf5;
   --focus: #0879d9;
   --link: #0879d9;
@@ -45,7 +45,7 @@
   --default-foreground: #101828;
   --field-background: #ffffff;
   --field-foreground: #101828;
-  --radius: 0.75rem;
+  /* --radius: 0.75rem; */
   color-scheme: light;
 }
 
@@ -254,4 +254,23 @@ body {
   .marquee-dup {
     display: none;
   }
+}
+
+/* Tombol utama mengikuti gradien logo (biru terang ke navy dalam). */
+.button--primary {
+  background-image: linear-gradient(
+    100deg,
+    #0670cc 0%,
+    #0a5bd0 45%,
+    #082c68 100%
+  );
+  transition:
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.button--primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  filter: brightness(1.12);
+}
+.button--primary:active:not(:disabled):not([aria-disabled="true"]) {
+  filter: brightness(0.95);
 }

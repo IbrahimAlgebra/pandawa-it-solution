@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { HeroVisual } from "@/components/sections/HeroVisual";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { heroContent } from "@/data/contact";
 
@@ -30,14 +29,14 @@ export function HeroSection() {
           <h1
             id="hero-title"
             style={{ "--enter-delay": "80ms" } as CSSProperties}
-            className="animate-enter font-heading text-[2.125rem] leading-[1.12] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]"
+            className="animate-enter font-heading text-3xl leading-[1.12] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]"
           >
             {heroContent.headline}
           </h1>
 
           <p
             style={{ "--enter-delay": "160ms" } as CSSProperties}
-            className="animate-enter max-w-xl text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]"
+            className="animate-enter max-w-xl text-base leading-relaxed text-ink/90 sm:text-[1.0625rem]"
           >
             {heroContent.description}
           </p>
@@ -73,9 +72,7 @@ export function HeroSection() {
         <div
           style={{ "--enter-delay": "200ms" } as CSSProperties}
           className="animate-enter-right"
-        >
-          {/* <HeroVisual /> */}
-        </div>
+        ></div>
       </div>
     </section>
   );
